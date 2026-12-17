@@ -38,11 +38,12 @@ export interface BelanjaItem {
 export type BelanjaInput = Omit<BelanjaItem, 'id' | 'created_at'>;
 
 export const KATEGORI_LIST = [
-  'Makanan',
-  'Minuman',
-  'Bahan Dapur',
-  'Kebersihan',
+  'Eat Out',
+  'Jajan',
+  'Meal Prep',
+  'Monthly Groceries',
   'Pet Suplies',
+  'Bills',
   'Others',
 ] as const;
 
@@ -50,10 +51,11 @@ export type Kategori = (typeof KATEGORI_LIST)[number];
 
 /** Warna donut per kategori (nuansa emerald) */
 export const KATEGORI_COLORS: Record<string, string> = {
-  Makanan: '#059669',
-  Minuman: '#0ea5e9',
-  'Bahan Dapur': '#f59e0b',
-  Kebersihan: '#8b5cf6',
+  'Eat Out': '#059669',
+  'Jajan': '#0ea5e9',
+  'Meal Prep': '#f59e0b',
+  'Monthly Groceries': '#8b5cf6',
   'Pet Suplies': '#ec4899',
-  Others: '#64748b',
+  'Bills': '#070593',
+  'Others': '#64748b',
 };
