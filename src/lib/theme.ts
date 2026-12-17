@@ -1,7 +1,7 @@
 // ============================================================
 // Tema per Admin
-//   Twig -> Ungu / Lilac
-//   Kimy -> Pink / Rose
+//   Twig -> Pink / Rose
+//   Kimy -> Hijau Matcha
 //   default -> Emerald (dipakai saat belum login / username lain)
 //
 // Semua class Tailwind ditulis lengkap (literal) supaya terdeteksi
@@ -40,7 +40,7 @@ export interface Theme {
 
   /** gradient bagian atas card login */
   loginCardGradient: string;
-  /** badge admin (Twig = ungu, Kimy = pink) */
+  /** badge admin (Twig = pink, Kimy = hijau matcha) */
   badgeClass: string;
   /** palet warna grafik donut */
   chartPalette: string[];
@@ -49,43 +49,43 @@ export interface Theme {
 export const THEMES: Record<'twig' | 'kimy', Theme> = {
   twig: {
     key: 'twig',
-    label: 'Ungu / Lilac',
+    label: 'Pink Raspberry',
     emoji: '🐱',
     initial: 'T',
     greeting: 'Halo, Twig! 🐾',
-    headerGradient: 'from-violet-600 via-violet-500 to-fuchsia-500',
-    pageBg: 'bg-violet-50',
-    btnPrimary: 'bg-violet-500 hover:bg-violet-600 focus:ring-violet-300',
-    primaryBg: 'bg-violet-500',
-    primaryText: 'text-violet-600',
-    primarySoftBg: 'bg-violet-50',
-    primarySoftText: 'text-violet-700',
-    progressBar: 'bg-violet-500',
-    inputFocus: 'focus:border-violet-500 focus:ring-violet-200',
-    rowHover: 'hover:bg-violet-50/40',
-    loginCardGradient: 'from-violet-50 to-white',
-    badgeClass: 'bg-violet-100 text-violet-700',
-    chartPalette: ['#8b5cf6', '#a855f7', '#d946ef', '#c084fc', '#7c3aed', '#e879f9'],
+    headerGradient: 'from-pink-700 via-rose-600 to-fuchsia-500',
+    pageBg: 'bg-rose-50',
+    btnPrimary: 'bg-rose-600 hover:bg-pink-700 focus:ring-pink-300',
+    primaryBg: 'bg-rose-600',
+    primaryText: 'text-rose-700',
+    primarySoftBg: 'bg-rose-50',
+    primarySoftText: 'text-rose-800',
+    progressBar: 'bg-rose-500',
+    inputFocus: 'focus:border-rose-600 focus:ring-pink-200',
+    rowHover: 'hover:bg-rose-50/40',
+    loginCardGradient: 'from-rose-50 via-pink-50 to-white',
+    badgeClass: 'bg-rose-100 text-rose-800',
+    chartPalette: ['#9d174d', '#be185d', '#db2777', '#e11d48', '#f43f5e', '#d946ef'],
   },
   kimy: {
     key: 'kimy',
-    label: 'Pink / Rose',
+    label: 'Hijau Matcha',
     emoji: '🐰',
     initial: 'K',
     greeting: 'Halo, Kimy! 🌸',
-    headerGradient: 'from-pink-500 via-pink-500 to-rose-500',
-    pageBg: 'bg-pink-50',
-    btnPrimary: 'bg-pink-500 hover:bg-pink-600 focus:ring-pink-300',
-    primaryBg: 'bg-pink-500',
-    primaryText: 'text-pink-600',
-    primarySoftBg: 'bg-pink-50',
-    primarySoftText: 'text-pink-700',
-    progressBar: 'bg-pink-500',
-    inputFocus: 'focus:border-pink-500 focus:ring-pink-200',
-    rowHover: 'hover:bg-pink-50/40',
-    loginCardGradient: 'from-pink-50 to-white',
-    badgeClass: 'bg-pink-100 text-pink-700',
-    chartPalette: ['#ec4899', '#f43f5e', '#fb7185', '#f472b6', '#e11d48', '#fb923c'],
+    headerGradient: 'from-lime-700 via-green-600 to-lime-500',
+    pageBg: 'bg-lime-50',
+    btnPrimary: 'bg-lime-600 hover:bg-lime-700 focus:ring-lime-300',
+    primaryBg: 'bg-lime-600',
+    primaryText: 'text-lime-700',
+    primarySoftBg: 'bg-lime-50',
+    primarySoftText: 'text-lime-800',
+    progressBar: 'bg-lime-500',
+    inputFocus: 'focus:border-lime-600 focus:ring-lime-200',
+    rowHover: 'hover:bg-lime-50/40',
+    loginCardGradient: 'from-lime-50 to-white',
+    badgeClass: 'bg-lime-100 text-lime-800',
+    chartPalette: ['#657c45', '#7a9061', '#94a66f', '#aabd82', '#bbc99a', '#d0d7b4'],
   },
 };
 
@@ -130,7 +130,7 @@ export function getThemeForUsername(username: string | null | undefined): Theme 
   return getTheme(resolveThemeKey(username));
 }
 
-/** Class badge untuk kolom "Diinput oleh" (Twig = ungu, Kimy = pink) */
+/** Class badge untuk kolom "Diinput oleh" (Twig = pink, Kimy = hijau matcha) */
 export function getAdminBadgeClass(name: string): string {
   return getThemeForUsername(name).badgeClass;
 }

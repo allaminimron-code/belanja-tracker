@@ -11,7 +11,7 @@ import { SESSION_KEY } from '../lib/auth';
 import { getTheme, resolveThemeKey, type Theme, type ThemeKey } from '../lib/theme';
 
 interface ThemeContextValue {
-  /** object tema aktif (Twig -> ungu, Kimy -> pink, default -> emerald) */
+  /** object tema aktif (Twig -> pink, Kimy -> hijau matcha, default -> emerald) */
   theme: Theme;
   themeKey: ThemeKey;
   /** username dari admin_session (null jika belum login) */

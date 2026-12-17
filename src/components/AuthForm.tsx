@@ -10,8 +10,8 @@ interface AuthFormProps {
  * Form Login Admin (HANYA login, tidak ada register).
  * Login menggunakan Username + Password yang dicek ke import.meta.env.
  *
- * Preview tema: saat username bertipe "Twig" card jadi ungu,
- * "Kimy" jadi pink, selain itu tetap emerald (default).
+ * Preview tema: saat username bertipe "Twig" card jadi pink,
+ * "Kimy" jadi hijau matcha, selain itu tetap emerald (default).
  */
 export default function AuthForm({ onSuccess }: AuthFormProps) {
   const [username, setUsername] = useState('');
@@ -59,28 +59,20 @@ export default function AuthForm({ onSuccess }: AuthFormProps) {
           <button
             type="button"
             onClick={() => setUsername('Twig')}
-            className={previewChip(theme.key === 'twig', 'bg-violet-500')}
+            className={previewChip(theme.key === 'twig', 'bg-gradient-to-r from-pink-700 via-rose-600 to-fuchsia-500')}
           >
             🐱 Twig
           </button>
           <button
             type="button"
             onClick={() => setUsername('Kimy')}
-            className={previewChip(theme.key === 'kimy', 'bg-pink-500')}
+            className={previewChip(theme.key === 'kimy', 'bg-lime-600')}
           >
             🐰 Kimy
           </button>
-          <button
-            type="button"
-            onClick={() => setUsername('')}
-            className={previewChip(theme.key === 'default', 'bg-emerald-500')}
-          >
-            ✨ Default
-          </button>
+           
         </div>
-        <p className="text-[11px] text-slate-400">
-          Preview tema: <span className="font-semibold">{theme.label}</span> • coba tulis username ✨
-        </p>
+         
       </div>
 
       <div className="card overflow-hidden">
@@ -94,7 +86,9 @@ export default function AuthForm({ onSuccess }: AuthFormProps) {
             {theme.emoji}
           </div>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-800">Login Admin</h1>
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-800">
+              Hai {username.trim() || 'Admin'}
+            </h1>
             <p className="mt-1 text-sm text-slate-500">Tracker Belanja Bulanan</p>
           </div>
         </div>
@@ -176,9 +170,7 @@ export default function AuthForm({ onSuccess }: AuthFormProps) {
             )}
           </button>
 
-          <p className="pt-1 text-center text-xs text-slate-400">
-            Hanya admin yang dapat masuk 🔒
-          </p>
+           
         </form>
       </div>
     </div>

@@ -17,7 +17,7 @@ export default function Header({ username, onLogout }: HeaderProps) {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
-          {/* Avatar bulat dengan inisial admin (T = ungu, K = pink) */}
+          {/* Avatar bulat dengan inisial admin (T = pink, K = hijau matcha) */}
           <div
             className={`flex h-10 w-10 items-center justify-center rounded-full text-base font-extrabold
               text-white ring-2 ring-white/50 ${theme.primaryBg}`}

@@ -36,7 +36,7 @@ function KategoriBadge({ kategori }: { kategori: string }) {
   );
 }
 
-/** Badge "Diinput oleh" — Twig = ungu, Kimy = pink */
+/** Badge "Diinput oleh" — Twig = pink, Kimy = hijau matcha */
 function AdminBadge({ name }: { name: string }) {
   return (
     <span
