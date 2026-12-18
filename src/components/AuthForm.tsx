@@ -11,7 +11,7 @@ interface AuthFormProps {
  * Login menggunakan Username + Password yang dicek ke import.meta.env.
  *
  * Preview tema: saat username bertipe "Twig" card jadi pink,
- * "Kimy" jadi hijau matcha, selain itu tetap emerald (default).
+ * "Kimy" jadi biru toska, selain itu tetap emerald (default).
  */
 export default function AuthForm({ onSuccess }: AuthFormProps) {
   const [username, setUsername] = useState('');
@@ -59,14 +59,17 @@ export default function AuthForm({ onSuccess }: AuthFormProps) {
           <button
             type="button"
             onClick={() => setUsername('Twig')}
-            className={previewChip(theme.key === 'twig', 'bg-gradient-to-r from-pink-700 via-rose-600 to-fuchsia-500')}
+            className={previewChip(
+              theme.key === 'twig',
+              'bg-gradient-to-r from-[#4a355e] via-[#6d5284] to-[#8d73a8]'
+            )}
           >
             🐱 Twig
           </button>
           <button
             type="button"
             onClick={() => setUsername('Kimy')}
-            className={previewChip(theme.key === 'kimy', 'bg-lime-600')}
+            className={previewChip(theme.key === 'kimy', 'bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500')}
           >
             🐰 Kimy
           </button>

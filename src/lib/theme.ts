@@ -1,7 +1,7 @@
 // ============================================================
 // Tema per Admin
-//   Twig -> Pink / Rose
-//   Kimy -> Hijau Matcha
+//   Twig -> Plum / Lavender / Dusty Pink
+//   Kimy -> Biru Toska
 //   default -> Emerald (dipakai saat belum login / username lain)
 //
 // Semua class Tailwind ditulis lengkap (literal) supaya terdeteksi
@@ -40,7 +40,7 @@ export interface Theme {
 
   /** gradient bagian atas card login */
   loginCardGradient: string;
-  /** badge admin (Twig = pink, Kimy = hijau matcha) */
+  /** badge admin (warna disesuaikan dengan tema admin) */
   badgeClass: string;
   /** palet warna grafik donut */
   chartPalette: string[];
@@ -49,43 +49,45 @@ export interface Theme {
 export const THEMES: Record<'twig' | 'kimy', Theme> = {
   twig: {
     key: 'twig',
-    label: 'Pink Raspberry',
+    label: 'Plum Lavender',
     emoji: '🐱',
     initial: 'T',
     greeting: 'Halo, Twig! 🐾',
-    headerGradient: 'from-pink-700 via-rose-600 to-fuchsia-500',
-    pageBg: 'bg-rose-50',
-    btnPrimary: 'bg-rose-600 hover:bg-pink-700 focus:ring-pink-300',
-    primaryBg: 'bg-rose-600',
-    primaryText: 'text-rose-700',
-    primarySoftBg: 'bg-rose-50',
-    primarySoftText: 'text-rose-800',
-    progressBar: 'bg-rose-500',
-    inputFocus: 'focus:border-rose-600 focus:ring-pink-200',
-    rowHover: 'hover:bg-rose-50/40',
-    loginCardGradient: 'from-rose-50 via-pink-50 to-white',
-    badgeClass: 'bg-rose-100 text-rose-800',
-    chartPalette: ['#9d174d', '#be185d', '#db2777', '#e11d48', '#f43f5e', '#d946ef'],
+    headerGradient: 'from-[#4a355e] via-[#6d5284] to-[#8d73a8]',
+    pageBg: 'bg-[#f7eef2]',
+    btnPrimary:
+      'bg-gradient-to-r from-[#4a355e] via-[#6d5284] to-[#8d73a8] hover:from-[#392849] hover:via-[#5a426f] hover:to-[#765d91] focus:ring-[#d7b6c7]',
+    primaryBg: 'bg-gradient-to-br from-[#4a355e] via-[#6d5284] to-[#8d73a8]',
+    primaryText: 'text-[#6d5284]',
+    primarySoftBg: 'bg-gradient-to-r from-[#f7eef2] via-[#ebced6] to-[#f7eef2]',
+    primarySoftText: 'text-[#4a355e]',
+    progressBar: 'bg-gradient-to-r from-[#4a355e] via-[#8d73a8] to-[#d7b6c7]',
+    inputFocus: 'focus:border-[#8d73a8] focus:ring-[#ebced6]',
+    rowHover: 'hover:bg-[#f7eef2]/70',
+    loginCardGradient: 'from-[#f7eef2] via-[#ebced6] to-white',
+    badgeClass: 'bg-[#ebced6] text-[#4a355e]',
+    chartPalette: ['#4a355e', '#6d5284', '#8d73a8', '#b39ccb', '#d7b6c7', '#ebced6'],
   },
   kimy: {
     key: 'kimy',
-    label: 'Hijau Matcha',
+    label: 'Biru Toska',
     emoji: '🐰',
     initial: 'K',
     greeting: 'Halo, Kimy! 🌸',
-    headerGradient: 'from-lime-700 via-green-600 to-lime-500',
-    pageBg: 'bg-lime-50',
-    btnPrimary: 'bg-lime-600 hover:bg-lime-700 focus:ring-lime-300',
-    primaryBg: 'bg-lime-600',
-    primaryText: 'text-lime-700',
-    primarySoftBg: 'bg-lime-50',
-    primarySoftText: 'text-lime-800',
-    progressBar: 'bg-lime-500',
-    inputFocus: 'focus:border-lime-600 focus:ring-lime-200',
-    rowHover: 'hover:bg-lime-50/40',
-    loginCardGradient: 'from-lime-50 to-white',
-    badgeClass: 'bg-lime-100 text-lime-800',
-    chartPalette: ['#657c45', '#7a9061', '#94a66f', '#aabd82', '#bbc99a', '#d0d7b4'],
+    headerGradient: 'from-sky-700 via-cyan-600 to-teal-500',
+    pageBg: 'bg-cyan-50',
+    btnPrimary:
+      'bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 hover:from-sky-700 hover:via-cyan-600 hover:to-teal-600 focus:ring-cyan-300',
+    primaryBg: 'bg-gradient-to-br from-sky-500 via-cyan-500 to-teal-400',
+    primaryText: 'text-cyan-700',
+    primarySoftBg: 'bg-gradient-to-r from-sky-50 via-cyan-50 to-teal-50',
+    primarySoftText: 'text-teal-800',
+    progressBar: 'bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-400',
+    inputFocus: 'focus:border-cyan-600 focus:ring-teal-200',
+    rowHover: 'hover:bg-cyan-50/50',
+    loginCardGradient: 'from-sky-50 via-cyan-50 to-white',
+    badgeClass: 'bg-cyan-100 text-teal-800',
+    chartPalette: ['#0369a1', '#0284c7', '#0891b2', '#0d9488', '#14b8a6', '#06b6d4'],
   },
 };
 
@@ -130,7 +132,7 @@ export function getThemeForUsername(username: string | null | undefined): Theme 
   return getTheme(resolveThemeKey(username));
 }
 
-/** Class badge untuk kolom "Diinput oleh" (Twig = pink, Kimy = hijau matcha) */
+/** Class badge untuk kolom "Diinput oleh" sesuai tema admin */
 export function getAdminBadgeClass(name: string): string {
   return getThemeForUsername(name).badgeClass;
 }
